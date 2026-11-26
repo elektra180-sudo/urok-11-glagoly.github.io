@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Рабочий лист: Lie/Lay/Lied и Rise/Raise/Arise (11 класс)</title>
+<style>
+    body {font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f9fc; color: #222; line-height: 1.6; padding: 20px; max-width: 960px; margin: auto;}
+    h1, h2 {color: #0b3d6b;}
+    h1 {text-align: center; border-bottom: 3px solid #4a90e2; padding-bottom: 8px; margin-bottom: 20px;}
+    .block {background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);}
+    .theory {background: #e8f6ff; border-left: 5px solid #4a90e2; padding: 15px; margin-bottom: 15px;}
+    .theory table {width: 100%; border-collapse: collapse; margin-top: 10px;}
+    .theory th, .theory td {border: 1px solid #b8d8f0; padding: 8px; text-align: left;}
+    .theory th {background: #d9edf7;}
+    .exercise {margin-top: 10px;}
+    .exercise ol {padding-left: 20px;}
+    .exercise li {margin-bottom: 14px; position: relative;}
+    .options {display: flex; gap: 12px; flex-wrap: wrap; align-items: center;}
+    .options label {background: #f0f8ff; border: 1px solid #4a90e2; border-radius: 6px; padding: 6px 12px; cursor: pointer; transition: background .2s, border-color .2s;}
+    .options input {display: none;}
+    .options input:checked + label {background: #4a90e2; color: #fff;}
+    .options input:disabled + label {background: #ccc; color: #666; cursor: not-allowed;}
+    .input-row {display: flex; align-items: center; gap: 10px;}
+    .input-row input[type="text"] {padding: 6px 10px; border: 2px solid #4a90e2; border-radius: 6px; width: 140px; font-size: 1em;}
+    .input-row input.correct {border-color: #4caf50; background: #e8f5e9;}
+    .input-row input.wrong {border-color: #f44336; background: #ffebee;}
+    .input-row input:disabled {background: #f0f0f0; color: #666; border-color: #aaa;}
+    .result {margin-top: 4px; padding: 4px 8px; border-radius: 6px; font-size: 0.9em; display: none;}
+    .result.correct {background: #e8f5e9; color: #1b5e20; border-left: 4px solid #4caf50;}
+    .result.wrong {background: #fff3cd; color: #856404; border-left: 4px solid #ffc107;}
+    .check-btn {background: #4a90e2; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; margin-top: 10px;}
+    .check-btn:disabled {background: #99b3d1; cursor: not-allowed;}
+    .total-result {margin-top: 15px; padding: 10px; border-radius: 6px; font-weight: bold; display: none;}
+    .total-result.correct {background: #e8f5e9; border-left: 5px solid #4caf50; color: #1b5e20;}
+    .total-result.wrong {background: #fff3cd; border-left: 5px solid #ffc107; color: #856404;}
+
+    /* Диалог с перетаскиванием */
+    .dialog-box {margin-top: 15px;}
+    .dialog-line {display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 1em;}
+    .dialog-line span {flex-shrink: 0;}
+    .drop-slot {min-width: 80px; padding: 6px 10px; border: 2px dashed #4a90e2; border-radius: 6px; text-align: center; min-height: 32px; cursor: pointer;}
+    .drop-slot.correct {background: #e8f5e9; border-color: #4caf50; color: #1b5e20;}
+    .drop-slot.wrong {background: #fff3cd; border-color: #ffc107; color: #856404;}
+    .drop-slot.locked {background: #f0f0f0; border-style: solid; border-color: #aaa; cursor: not-allowed;}
+    .drag-zone {margin-top: 20px; padding: 15px; border: 2px dashed #4a90e2; border-radius: 10px; background: #f0f8ff;}
+    .drag-zone h4 {margin-top: 0; color: #0b3d6b;}
+    .drag-source {display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;}
+    .drag-item {background: #4a90e2; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: grab; user-select: none;}
+    .drag-item.locked {opacity: 0.5; cursor: not-allowed;}
+    .check-dialog-btn {background: #4a90e2; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; margin-top: 10px;}
+    .check-dialog-btn:disabled {background: #99b3d1; cursor: not-allowed;}
+    .dialog-result {margin-top: 10px; padding: 10px; border-radius: 6px; font-weight: bold; display: none;}
+    .dialog-result.correct {background: #e8f5e9; border-left: 5px solid #4caf50; color: #1b5e20;}
+    .dialog-result.wrong {background: #fff3cd; border-left: 5px solid #ffc107; color: #856404;}
+</style>
+</head>
+<body>
+<h1>📝 Интерактивный рабочий лист: Lie/Lay/Lied и Rise/Raise/Arise (11 класс)</h1>
+<p><strong>Цель:</strong> закрепить различие глаголов, часто вызывающих путаницу.</p>
+
+<div class="block">
+    <h2>Часть 1. Lie – Lay – Lie (лгать)</h2>
+    <div class="theory">
+        <h3>Теория за минуту</h3>
+        <table>
+            <tr><th>Глагол</th><th>Формы</th><th>Значение</th></tr>
+            <tr><td>Lie (лежать)</td><td>lie – lay – lain – lying</td><td>находиться в горизонтальном положении</td></tr>
+            <tr><td>Lay (класть)</td><td>lay – laid – laid – laying</td><td>класть что-то куда-либо (есть дополнение)</td></tr>
+            <tr><td>Lie (лгать)</td><td>lie – lied – lied – lying</td><td>говорить неправду</td></tr>
+        </table>
+    </div>
+    <div class="exercise">
+        <h3>Упражнение 1. Выберите правильный вариант (10 предложений)</h3>
+        <p>Вставьте правильную форму одного из трёх глаголов lie/lay/lied.</p>
+        <ol id="lie-exercise">
+            <li>On the window ___ an open letter from Olga.
+                <div class="options">
+                    <input type="radio" name="q1" id="q1a" value="lay"><label for="q1a">lay</label>
+                    <input type="radio" name="q1" id="q1b" value="laid"><label for="q1b">laid</label>
+                    <input type="radio" name="q1" id="q1c" value="lain"><label for="q1c">lain</label>
+                </div>
+                <div class="result" id="res1"></div>
+            </li>
+            <li>And he was ___ dead at my feet.
+                <div class="options">
+                    <input type="radio" name="q2" id="q2a" value="laying"><label for="q2a">laying</label>
+                    <input type="radio" name="q2" id="q2b" value="lying"><label for="q2b">lying</label>
+                    <input type="radio" name="q2" id="q2c" value="lieing"><label for="q2c">lieing</label>
+                </div>
+                <div class="result" id="res2"></div>
+            </li>
+            <li>I admire the way Ann can ___, putting reasons on her side.
+                <div class="options">
+                    <input type="radio" name="q3" id="q3a" value="laid"><label for="q3a">laid</label>
+                    <input type="radio" name="q3" id="q3b" value="lay"><label for="q3b">lay</label>
+                    <input type="radio" name="q3" id="q3c" value="lie"><label for="q3c">lie</label>
+                </div>
+                <div class="result" id="res3"></div>
+            </li>
+            <li>John was free to ___ in bed as long as he liked.
+                <div class="options">
+                    <input type="radio" name="q4" id="q4a" value="lay"><label for="q4a">lay</label>
+                    <input type="radio" name="q4" id="q4b" value="lie"><label for="q4b">lie</label>
+                    <input type="radio" name="q4" id="q4c" value="be laying"><label for="q4c">be laying</label>
+                </div>
+                <div class="result" id="res4"></div>
+            </li>
+            <li>The sick woman ___ her hand upon her attendant’s arm.
+                <div class="options">
+                    <input type="radio" name="q5" id="q5a" value="lay"><label for="q5a">lay</label>
+                    <input type="radio" name="q5" id="q5b" value="lied"><label for="q5b">lied</label>
+                    <input type="radio" name="q5" id="q5c" value="laid"><label for="q5c">laid</label>
+                </div>
+                <div class="result" id="res5"></div>
+            </li>
+            <li>Above all, don’t ___ to yourself.
+                <div class="options">
+                    <input type="radio" name="q6" id="q6a" value="lie"><label for="q6a">lie</label>
+                    <input type="radio" name="q6" id="q6b" value="lay"><label for="q6b">lay</label>
+                    <input type="radio" name="q6" id="q6c" value="lain"><label for="q6c">lain</label>
+                </div>
+                <div class="result" id="res6"></div>
+            </li>
+            <li>I ___ the tea-things on the table.
+                <div class="options">
+                    <input type="radio" name="q7" id="q7a" value="lay"><label for="q7a">lay</label>
+                    <input type="radio" name="q7" id="q7b" value="lied"><label for="q7b">lied</label>
+                    <input type="radio" name="q7" id="q7c" value="laid"><label for="q7c">laid</label>
+                </div>
+                <div class="result" id="res7"></div>
+            </li>
+            <li>Won't you ___ down?
+                <div class="options">
+                    <input type="radio" name="q8" id="q8a" value="lied"><label for="q8a">lied</label>
+                    <input type="radio" name="q8" id="q8b" value="lie"><label for="q8b">lie</label>
+                    <input type="radio" name="q8" id="q8c" value="lain"><label for="q8c">lain</label>
+                </div>
+                <div class="result" id="res8"></div>
+            </li>
+            <li>The healer ___ the boy on one of several pallets.
+                <div class="options">
+                    <input type="radio" name="q9" id="q9a" value="lay"><label for="q9a">lay</label>
+                    <input type="radio" name="q9" id="q9b" value="lied"><label for="q9b">lied</label>
+                    <input type="radio" name="q9" id="q9c" value="laid"><label for="q9c">laid</label>
+                </div>
+                <div class="result" id="res9"></div>
+            </li>
+            <li>Our paths have ___ so far apart!
+                <div class="options">
+                    <input type="radio" name="q10" id="q10a" value="lied"><label for="q10a">lied</label>
+                    <input type="radio" name="q10" id="q10b" value="lay"><label for="q10b">lay</label>
+                    <input type="radio" name="q10" id="q10c" value="lain"><label for="q10c">lain</label>
+                </div>
+                <div class="result" id="res10"></div>
+            </li>
+        </ol>
+        <button class="check-btn" id="check-lie-btn" onclick="checkLie()">Проверить ответы (Часть 1)</button>
+        <div id="lie-total" class="total-result"></div>
+    </div>
+</div>
+
+<div class="block">
+    <h2>Часть 2. Rise – Raise – Arise</h2>
+    <div class="theory">
+        <h3>Теория за минуту</h3>
+        <table>
+            <tr><th>Глагол</th><th>Формы</th><th>Значение</th><th>Особенность</th></tr>
+            <tr><td>Rise</td><td>rise – rose – risen – rising</td><td>подниматься, вставать (самому)</td><td>непереходный: нет дополнения</td></tr>
+            <tr><td>Raise</td><td>raise – raised – raised – raising</td><td>поднимать что-то/кого-то</td><td>переходный: всегда есть дополнение</td></tr>
+            <tr><td>Arise</td><td>arise – arose – arisen – arising</td><td>возникать, появляться (о ситуации)</td><td>непереходный; книжный стиль</td></tr>
+        </table>
+    </div>
+    <div class="exercise">
+        <h3>Упражнение 1. Заполните пропуски (10 предложений)</h3>
+        <p>Вставьте правильную форму глагола rise / raise / arise.</p>
+        <ol id="rise-exercise">
+            <li>The sun ___ in the east every morning.
+                <div class="input-row"><input type="text" data-answer="rises" placeholder="rises / raises / arises"></div>
+                <div class="result" id="rres1"></div>
+            </li>
+            <li>The workers decided to ___ their wages during the meeting.
+                <div class="input-row"><input type="text" data-answer="raise" placeholder="rise / raise / arise"></div>
+                <div class="result" id="rres2"></div>
+            </li>
+            <li>A new problem ___ when they started testing the program.
+                <div class="input-row"><input type="text" data-answer="arose" placeholder="rose / raised / arose"></div>
+                <div class="result" id="rres3"></div>
+            </li>
+            <li>Prices have ___ sharply over the last year.
+                <div class="input-row"><input type="text" data-answer="risen" placeholder="risen / raised / arisen"></div>
+                <div class="result" id="rres4"></div>
+            </li>
+            <li>He slowly ___ from his chair and left the room.
+                <div class="input-row"><input type="text" data-answer="rose" placeholder="rose / raised / arose"></div>
+                <div class="result" id="rres5"></div>
+            </li>
+            <li>Smoke ___ from the chimney of the old house.
+                <div class="input-row"><input type="text" data-answer="rises" placeholder="rises / raises / arises"></div>
+                <div class="result" id="rres6"></div>
+            </li>
+            <li>The question ___ naturally from our discussion.
+                <div class="input-row"><input type="text" data-answer="arose" placeholder="rose / raised / arose"></div>
+                <div class="result" id="rres7"></div>
+            </li>
+            <li>Please ___ your hand if you know the answer.
+                <div class="input-row"><input type="text" data-answer="raise" placeholder="rise / raise / arise"></div>
+                <div class="result" id="rres8"></div>
+            </li>
+            <li>Dust ___ whenever a car passes by this road.
+                <div class="input-row"><input type="text" data-answer="rises" placeholder="rises / raises / arises"></div>
+                <div class="result" id="rres9"></div>
+            </li>
+            <li>The government plans to ___ taxes next month.
+                <div class="input-row"><input type="text" data-answer="raise" placeholder="rise / raise / arise"></div>
+                <div class="result" id="rres10"></div>
+            </div>
+        </ol>
+        <button class="check-btn" id="check-rise-btn" onclick="checkRise()">Проверить ответы (Часть 2)</button>
+        <div id="rise-total" class="total-result"></div>
+    </div>
+</div>
+
+<div class="block">
+    <h2>Творческое задание: перетащите слова в диалог</h2>
+    <p>Прочитайте диалог. Перетащите подходящие по смыслу формы глаголов из списка внизу в пустые окошки.</p>
+    <div class="dialog-box" id="dialog-box">
+        <div class="dialog-line">Anna: Hi! Why are you so tired?</div>
+        <div class="dialog-line">Ben: I <span class="drop-slot" data-index="0"></span> at 5 a.m. today.</div>
+        <div class="dialog-line">Anna: Why so early?</div>
+        <div class="dialog-line">Ben: A problem <span class="drop-slot" data-index="1"></span> during the night, and I had to <span class="drop-slot" data-index="2"></span> it immediately.</div>
+        <div class="dialog-line">Anna: Did you tell the truth?</div>
+        <div class="dialog-line">Ben: No, I <span class="drop-slot" data-index="3"></span> to my boss about the reason.</div>
+        <div class="dialog-line">Anna: Please <span class="drop-slot" data-index="4"></span> your hand if you want to ask something.</div>
+        <div class="dialog-line">Ben: I <span class="drop-slot" data-index="5"></span> my hand, but the teacher didn't notice.</div>
+        <div class="dialog-line">Anna: Don't <span class="drop-slot" data-index="6"></span> to me!</div>
+        <div class="dialog-line">Ben: Sorry, I won't <span class="drop-slot" data-index="7"></span> again.</div>
+    </div>
+
+    <div class="drag-zone">
+        <h4>Перетащите слова сюда:</h4>
+        <div class="drag-source" id="drag-source">
+            <span class="drag-item" draggable="true" data-word="rose">rose</span>
+            <span class="drag-item" draggable="true" data-word="arose">arose</span>
+            <span class="drag-item" draggable="true" data-word="raise">raise</span>
+            <span class="drag-item" draggable="true" data-word="raised">raised</span>
+            <span class="drag-item" draggable="true" data-word="lied">lied</span>
+            <span class="drag-item" draggable="true" data-word="raised">raised</span>
+            <span class="drag-item" draggable="true" data-word="lie">lie</span>
+            <span class="drag-item" draggable="true" data-word="lie">lie</span>
+        </div>
+    </div>
+
+    <button class="check-dialog-btn" id="check-dialog-btn" onclick="checkDialog()">Проверить диалог</button>
+    <div id="dialog-result" class="dialog-result"></div>
+</div>
+
+<script>
+let lieChecked = false, riseChecked = false, dialogChecked = false;
+
+function normalize(s) {
+    if (!s) return '';
+    return s.toLowerCase().trim().replace(/ё/g, 'е').replace(/[.,!?;:()\[\]{}]/g, '');
+}
+
+// Часть 1
+function checkLie() {
+    if (lieChecked) return;
+    const answers = {
+        q1: 'lay', q2: 'lying', q3: 'lie', q4: 'lie', q5: 'laid',
+        q6: 'lie', q7: 'laid', q8: 'lie', q9: 'laid', q10: 'lain'
+    };
+    let correct = 0, total = 10;
+    for (let i = 1; i <= total; i++) {
+        const inputs = document.getElementsByName('q' + i);
+        let userAns = null;
+        inputs.forEach(inp => { if (inp.checked) userAns = inp.value; });
+        const correctAns = answers['q' + i];
+        const resDiv = document.getElementById('res' + i);
+        if (userAns === correctAns) {
+            inputs.forEach(inp => inp.parentElement.style.borderColor = '#4caf50');
+            resDiv.textContent = 'Верно ✓';
+            resDiv.className = 'result correct';
+            resDiv.style.display = 'block';
+            correct++;
+        } else {
+            inputs.forEach(inp => inp.parentElement.style.borderColor = '#f44366');
+            resDiv.textContent = 'Неверно ✗';
+            resDiv.className = 'result wrong';
+            resDiv.style.display = 'block';
+        }
+        inputs.forEach(inp => inp.disabled = true);
+    }
+    const totalResult = document.getElementById('lie-total');
+    totalResult.className = 'total-result ' + (correct === total ? 'correct' : 'wrong');
+    totalResult.textContent = `Часть 1: верно ${correct} из ${total}`;
+    totalResult.style.display = 'block';
+    document.getElementById('check-lie-btn').disabled = true;
+    lieChecked = true;
+}
+
+// Часть 2
+function checkRise() {
+    if (riseChecked) return;
+    const inputs = document.querySelectorAll('#rise-exercise input[type="text"]');
+    let correct = 0, total = inputs.length;
+    inputs.forEach(inp => {
+        const user = normalize(inp.value);
+        const ans = normalize(inp.dataset.answer);
+        const resDiv = inp.parentElement.nextElementSibling;
+        if (user === ans) {
+            inp.classList.remove('wrong');
+            inp.classList.add('correct');
+            resDiv.textContent = 'Верно ✓';
+            resDiv.className = 'result correct';
+            resDiv.style.display = 'block';
+            correct++;
+        } else {
+            inp.classList.remove('correct');
+            inp.classList.add('wrong');
+            resDiv.textContent = 'Неверно ✗';
+            resDiv.className = 'result wrong';
+            resDiv.style.display = 'block';
+        }
+        inp.disabled = true;
+    });
+    const totalDiv = document.getElementById('rise-total');
+    totalDiv.className = 'total-result ' + (correct === total ? 'correct' : 'wrong');
+    totalDiv.textContent = `Часть 2: верно ${correct} из ${total}`;
+    totalDiv.style.display = 'block';
+    document.getElementById('check-rise-btn').disabled = true;
+    riseChecked = true;
+}
+
+// Перетаскивание в диалог
+let draggedItem = null;
+document.addEventListener('dragstart', e => {
+    if (e.target.classList.contains('drag-item') && !e.target.classList.contains('locked')) {
+        draggedItem = e.target;
+        setTimeout(() => draggedItem.style.opacity = '0.4', 0);
+    }
+});
+document.addEventListener('dragend', () => {
+    if (draggedItem) draggedItem.style.opacity = '';
+    draggedItem = null;
+});
+
+document.querySelectorAll('.drop-slot').forEach(slot => {
+    slot.addEventListener('dragover', e => e.preventDefault());
+    slot.addEventListener('drop', e => {
+        e.preventDefault();
+        if (draggedItem && !slot.textContent.trim() && !slot.classList.contains('locked')) {
+            slot.textContent = draggedItem.dataset.word;
+            slot.classList.remove('correct', 'wrong');
+        }
+    });
+});
+
+function checkDialog() {
+    if (dialogChecked) return;
+    const slots = document.querySelectorAll('.drop-slot');
+    const correctAnswers = ['rose', 'arose', 'raise', 'lied', 'raise', 'raised', 'lie', 'lie'];
+    let correct = 0;
+    slots.forEach((slot, idx) => {
+        const user = normalize(slot.textContent);
+        const ans = normalize(correctAnswers[idx]);
+        if (user === ans) {
+            slot.classList.add('correct');
+            correct++;
+        } else {
+            slot.classList.add('wrong');
+        }
+        slot.classList.add('locked');
+    });
+    document.querySelectorAll('.drag-item').forEach(item => item.classList.add('locked'));
+    const res = document.getElementById('dialog-result');
+    res.className = 'dialog-result ' + (correct === slots.length ? 'correct' : 'wrong');
+    res.textContent = `Диалог: верно ${correct} из ${slots.length}`;
+    res.style.display = 'block';
+    document.getElementById('check-dialog-btn').disabled = true;
+    dialogChecked = true;
+}
+</script>
+</body>
+</html>
